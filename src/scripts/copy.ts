@@ -1,4 +1,6 @@
 // Copy button on code blocks. The buttons ship hidden and are revealed here, so there is no dead control without JS.
+import { track } from "./umami";
+
 const live = document.querySelector<HTMLElement>("[data-copy-status]");
 let liveTimer: number | undefined;
 
@@ -36,6 +38,7 @@ for (const btn of document.querySelectorAll<HTMLButtonElement>("[data-copy]")) {
     // Line numbers are CSS counters: textContent never sees them.
     const text = btn.dataset["copyValue"] ?? [...(btn.parentElement?.querySelectorAll(".line") ?? [])].map((l) => (l.textContent ?? "").trimEnd()).join("\n");
     const ok = await write(text, btn);
+    if (ok) track("code-copy", { kind: btn.dataset["copyKind"] ?? "other" });
     btn.classList.remove("done", "failed");
     btn.classList.add(ok ? "done" : "failed");
     if (live) live.textContent = (ok ? btn.dataset["done"] : btn.dataset["failed"]) ?? "";

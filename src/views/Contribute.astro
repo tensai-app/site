@@ -12,7 +12,8 @@ interface Props {
 const { locale } = Astro.props;
 const c = contribute[locale];
 const issue = (template: string) => `${GITHUB_ORG}/tensai/issues/new?template=${template}.yml`;
-const stepLinks = [TENSAI_RELEASES, undefined, undefined, issue("device_report")];
+// `action` is the contribute-click event prop, one per linked step.
+const stepLinks = [{ href: TENSAI_RELEASES, action: "releases" }, undefined, undefined, { href: issue("device_report"), action: "device-report" }];
 const repoNames = ["tensai", "llama.kt", "site"];
 ---
 
@@ -33,7 +34,7 @@ const repoNames = ["tensai", "llama.kt", "site"];
               {stepLinks[i] && (
                 <>
                   {" "}
-                  <a class="text-link" href={stepLinks[i]}>
+                  <a class="text-link" href={stepLinks[i].href} data-umami-event="contribute-click" data-umami-event-action={stepLinks[i].action}>
                     {s.linkLabel}
                     <Icon name="arrow_up_right" size={16} />
                   </a>
@@ -48,7 +49,7 @@ const repoNames = ["tensai", "llama.kt", "site"];
       <h2 id="model">{c.model.heading}</h2>
       <p>
         {c.model.text}{" "}
-        <a class="text-link" href={issue("model_request")}>
+        <a class="text-link" href={issue("model_request")} data-umami-event="contribute-click" data-umami-event-action="model-request">
           {c.model.linkLabel}
           <Icon name="arrow_up_right" size={16} />
         </a>
@@ -63,7 +64,7 @@ const repoNames = ["tensai", "llama.kt", "site"];
               <dt>{r.term}</dt>
               <dd>
                 {r.text}{" "}
-                <a class="text-link" href={`${GITHUB_ORG}/${repoNames[i]}/blob/main/CONTRIBUTING.md`}>
+                <a class="text-link" href={`${GITHUB_ORG}/${repoNames[i]}/blob/main/CONTRIBUTING.md`} data-umami-event="contribute-click" data-umami-event-action="contributing" data-umami-event-repo={repoNames[i]}>
                   {c.code.linkLabel}
                   <Icon name="arrow_up_right" size={16} />
                 </a>

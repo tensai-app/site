@@ -29,7 +29,7 @@ const sheet = variant === "sheet";
             <span aria-hidden="true">{text}</span>
           </span>
         ) : (
-          <a class="seg" href={localizePath(path, l)} hreflang={l} lang={l}>
+          <a class="seg" href={localizePath(path, l)} hreflang={l} lang={l} data-umami-event="language-switch" data-umami-event-from={locale} data-umami-event-to={l}>
             <span class="visually-hidden">{name}</span>
             <span aria-hidden="true">{text}</span>
           </a>

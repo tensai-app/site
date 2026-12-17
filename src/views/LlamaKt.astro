@@ -111,7 +111,7 @@ const num = (n: string) => (locale === "fr" ? n.replace(".", ",") : n);
           {
             snippets.map((lines, i) => (
               <div class={`panel panel-${i}`}>
-                <button class="copy" type="button" data-copy data-done={c.code.copied} data-failed={c.code.copyFailed} hidden>
+                <button class="copy" type="button" data-copy data-copy-kind="llamakt-code" data-done={c.code.copied} data-failed={c.code.copyFailed} hidden>
                   <Icon name="content_copy" size={20} class="ic-copy" />
                   <Icon name="check" size={20} class="ic-check" />
                   <span class="visually-hidden">{c.code.copy}</span>

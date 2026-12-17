@@ -27,7 +27,7 @@ const c = home[locale];
         <p class="sub">{c.hero.sub}</p>
         <div class="actions">
           <div class="cta">
-            <a class="btn btn-filled btn-lg" href={localizePath("/download/", locale)} aria-describedby="dl-note">
+            <a class="btn btn-filled btn-lg" href={localizePath("/download/", locale)} aria-describedby="dl-note" data-umami-event="cta-click" data-umami-event-location="home-hero" data-umami-event-target="download">
               <Icon name="download" size={19} />
               {c.hero.cta}
             </a>
@@ -123,7 +123,7 @@ const c = home[locale];
       <div class="card band">
         <p>{c.band.text}</p>
         <div class="band-actions">
-          <a class="btn btn-filled" href={LLAMA_KT_REPO}>
+          <a class="btn btn-filled" href={LLAMA_KT_REPO} data-umami-event="cta-click" data-umami-event-location="home-band" data-umami-event-target="llama-kt-repo">
             {c.band.github}
             <Icon name="arrow_up_right" size={19} />
           </a>
