@@ -24,6 +24,8 @@ export interface Section {
 export interface Article {
   /** Page title (h1), also the label in the menus. */
   title: string;
+  /** Search-facing page title (before " · tensai"), keyword-led. Falls back to `title`. */
+  seoTitle?: string;
   /** Meta description, 120 to 160 characters. */
   description: string;
   lead: string;
@@ -97,6 +99,7 @@ const en: DocsLocale = {
   articles: {
     install: {
       title: "Install",
+      seoTitle: "Install a local LLM app on Android (APK)",
       description: "Install tensai on Android 10 or newer from the signed APK, and what the first launch asks. Pre-1.0, so expect changes between versions.",
       lead: "How to install tensai, and what the first launch does. It is pre-1.0: expect changes.",
       sections: [
@@ -138,6 +141,7 @@ const en: DocsLocale = {
     },
     "first-model": {
       title: "Choose your first model",
+      seoTitle: "Choose your first local LLM for Android",
       description: "How to pick a first model for tensai: what the file name says, how much memory each size needs, and what the fit check lights mean.",
       lead: "Start small. A model that fits comfortably is faster and more useful than a big one that barely loads.",
       sections: [
@@ -210,6 +214,7 @@ const en: DocsLocale = {
     },
     "import-gguf": {
       title: "Import a GGUF file",
+      seoTitle: "Import a GGUF model on Android",
       description: "Import a GGUF model you already have on your phone into tensai: what the app does with the file, the chat template, and what the errors mean.",
       lead: "You already have a GGUF file on the phone. tensai can use it as it is.",
       sections: [
@@ -253,6 +258,7 @@ const en: DocsLocale = {
     },
     huggingface: {
       title: "Download from Hugging Face",
+      seoTitle: "Download GGUF models from Hugging Face",
       description: "Search Hugging Face from tensai, pick a GGUF file that fits your phone, download it, and add a token for gated models. What is sent and to whom.",
       lead: "tensai searches Hugging Face and downloads models itself. No account on tensai's side, an optional token on yours.",
       sections: [
@@ -302,6 +308,7 @@ const en: DocsLocale = {
     },
     tools: {
       title: "Tools and permissions",
+      seoTitle: "Agent tools and permissions on Android",
       description: "The three tiers of tensai's tools: on the phone, phone actions, Internet. What asks before it acts, what leaves the phone, and the Android permissions.",
       lead: "The model can call tools. You decide which tiers it may use, and what leaves the phone is limited to the Internet one.",
       sections: [
@@ -395,6 +402,7 @@ const en: DocsLocale = {
     },
     performance: {
       title: "Performance",
+      seoTitle: "Local LLM speed on Android: CPU or Vulkan",
       description: "CPU or Vulkan, how the context and the memory shape speed, and the speeds measured on a Dimensity 900 phone. What to try when tensai is slow.",
       lead: "A phone is not a server. Speed comes down to the model size, the backend and how much memory is left for the conversation.",
       sections: [
@@ -447,6 +455,7 @@ const en: DocsLocale = {
     },
     faq: {
       title: "FAQ",
+      seoTitle: "FAQ: offline, private LLMs on Android",
       description: "Short answers: does tensai work offline, where your data goes, why it is slow on some phones, whether there is an iPhone version, and why not the Play Store.",
       lead: "Short answers to common questions.",
       sections: [
@@ -505,6 +514,7 @@ const fr: DocsLocale = {
   articles: {
     install: {
       title: "Installer",
+      seoTitle: "Installer une app de LLM local sur Android",
       description: "Installer tensai sur Android 10 ou plus depuis l'APK signé, et ce que fait le premier lancement. Pré-1.0 : attends-toi à des changements.",
       lead: "Comment installer tensai, et ce que fait le premier lancement. Il est en pré-1.0 : attends-toi à des changements.",
       sections: [
@@ -546,6 +556,7 @@ const fr: DocsLocale = {
     },
     "first-model": {
       title: "Choisir son premier modèle",
+      seoTitle: "Choisir son premier LLM local sur Android",
       description: "Choisir un premier modèle pour tensai : ce que dit le nom du fichier, la mémoire qu'il faut selon la taille, et le sens des voyants du test d'adéquation.",
       lead: "Commence petit. Un modèle qui tient large est plus rapide et plus utile qu'un gros qui charge à peine.",
       sections: [
@@ -618,6 +629,7 @@ const fr: DocsLocale = {
     },
     "import-gguf": {
       title: "Importer un fichier GGUF",
+      seoTitle: "Importer un modèle GGUF sur Android",
       description: "Importer dans tensai un modèle GGUF déjà présent sur ton téléphone : ce que l'app fait du fichier, le modèle de chat, et le sens des erreurs.",
       lead: "Tu as déjà un fichier GGUF sur le téléphone. tensai peut l'utiliser tel quel.",
       sections: [
@@ -661,6 +673,7 @@ const fr: DocsLocale = {
     },
     huggingface: {
       title: "Télécharger depuis Hugging Face",
+      seoTitle: "Télécharger des modèles GGUF depuis Hugging Face",
       description: "Chercher sur Hugging Face depuis tensai, choisir un fichier GGUF qui tient sur ton téléphone, le télécharger, et ajouter un jeton pour les modèles restreints.",
       lead: "tensai cherche sur Hugging Face et télécharge les modèles lui-même. Pas de compte côté tensai, un jeton facultatif côté Hugging Face.",
       sections: [
@@ -710,6 +723,7 @@ const fr: DocsLocale = {
     },
     tools: {
       title: "Outils et permissions",
+      seoTitle: "Outils et permissions de l'agent sur Android",
       description: "Les trois niveaux d'outils de tensai : sur le téléphone, actions du téléphone, Internet. Ce qui demande avant d'agir, ce qui sort, et les permissions Android.",
       lead: "Le modèle peut appeler des outils. Tu décides des niveaux qu'il peut utiliser, et ce qui sort du téléphone se limite à celui d'Internet.",
       sections: [
@@ -803,6 +817,7 @@ const fr: DocsLocale = {
     },
     performance: {
       title: "Performances",
+      seoTitle: "Vitesse d'un LLM local sur Android : CPU ou Vulkan",
       description: "CPU ou Vulkan, comment le contexte et la mémoire jouent sur la vitesse, et les vitesses mesurées sur un Dimensity 900. Que faire quand tensai est lent.",
       lead: "Un téléphone n'est pas un serveur. La vitesse dépend de la taille du modèle, du backend et de la mémoire qui reste pour la conversation.",
       sections: [
@@ -855,6 +870,7 @@ const fr: DocsLocale = {
     },
     faq: {
       title: "Questions fréquentes",
+      seoTitle: "FAQ : LLM local, hors ligne et privé",
       description: "Réponses courtes : hors ligne, où vont tes données, pourquoi c'est lent sur certains téléphones, version iPhone, et pourquoi pas le Play Store.",
       lead: "Des réponses courtes aux questions qu'on pose souvent.",
       sections: [

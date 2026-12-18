@@ -1,7 +1,7 @@
 const en = {
-  title: "tensai · AI models on your Android phone",
+  title: "tensai · Run LLMs locally on Android, offline",
   description:
-    "tensai runs open models on your Android phone: chat, reasoning and an agent that can act. No account, no cloud. Open source, pre-1.0.",
+    "Run open LLMs locally on your Android phone, offline and private. GGUF models via llama.cpp, plus an agent that can act. No account, no cloud. Open source.",
   hero: {
     markLabel: "天, the tensai mark",
     heading: "Your phone, your AI.",
@@ -84,9 +84,9 @@ const en = {
 };
 
 const fr: typeof en = {
-  title: "tensai · Des modèles d'IA sur le téléphone Android",
+  title: "tensai · LLM en local sur Android, hors ligne",
   description:
-    "tensai fait tourner des modèles ouverts sur Android : chat, raisonnement et agent capable d'agir. Sans compte ni cloud. Open source, pré-1.0.",
+    "Fais tourner des LLM en local sur ton Android, hors ligne et en privé. Modèles GGUF via llama.cpp, agent capable d'agir. Sans compte ni cloud. Open source.",
   hero: {
     markLabel: "天, la marque tensai",
     heading: "Ton téléphone, ton IA.",
