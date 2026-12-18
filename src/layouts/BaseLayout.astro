@@ -7,6 +7,8 @@ import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import { useT, localeFromPath, stripLocale, localizePath, locales, type Locale } from "../i18n";
 
+import { getImage } from "astro:assets";
+import type { ImageMetadata } from "astro";
 import { pageFor, ogPath, jsonLd, OG_SIZE } from "../i18n/seo";
 
 interface Props {
@@ -28,7 +30,15 @@ const page = pageFor(path);
 const imageUrl = page ? new URL(ogPath(page, locale), site).href : undefined;
 const imageAlt = page ? (page.kind === "home" ? `tensai: ${page.og[locale].title}` : `${page.og[locale].title}, tensai.page`) : undefined;
 // "<" escaped so a value can never close the script element.
-const structured = page ? JSON.stringify(jsonLd(page, locale, description)).replaceAll("<", "\\u003c") : undefined;
+// App screenshots for the SoftwareApplication entity (home and download only): optimized files from src/assets/shots.
+const shotFiles = import.meta.glob<{ default: ImageMetadata }>("../assets/shots/{picker,reasoning,chat-tools}-dark.png", { eager: true });
+const screenshots =
+  page?.kind === "home" || page?.kind === "download"
+    ? await Promise.all(
+        Object.values(shotFiles).map(async (m) => new URL((await getImage({ src: m.default, format: "webp", width: 720 })).src, site).href),
+      )
+    : [];
+const structured = page ? JSON.stringify(jsonLd(page, locale, description, screenshots)).replaceAll("<", "\\u003c") : undefined;
 const ogLocale = { en: "en_US", fr: "fr_FR" } as const;
 ---
 

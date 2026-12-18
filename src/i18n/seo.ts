@@ -7,6 +7,7 @@ import { contribute } from "./pages/contribute";
 import { docs, routes, slugs } from "./pages/docs";
 import { legal } from "./pages/legal";
 import { useT, localizePath, type Locale } from "./index";
+import { lastmod } from "./lastmod";
 import { APACHE_LICENSE, APP_VERSION, GITHUB_ORG, LAUNCHED, LLAMA_KT_REPO, SITE_URL, TENSAI_RELEASES } from "./site";
 
 /** Open Graph image size, fixed by the endpoint in src/pages/og. */
@@ -103,7 +104,7 @@ const ORG_ID = `${SITE_URL}/#organization`;
 const SITE_ID = `${SITE_URL}/#website`;
 
 /** One @graph per page: site-wide WebSite and Organization, plus what the page is about. Nothing here is invented. */
-export function jsonLd(page: Page, locale: Locale, description: string) {
+export function jsonLd(page: Page, locale: Locale, description: string, screenshots: string[] = []) {
   const url = absolute(localizePath(page.path, locale));
   const t = useT(locale);
   const graph: Record<string, unknown>[] = [
@@ -126,17 +127,22 @@ export function jsonLd(page: Page, locale: Locale, description: string) {
   ];
 
   if (page.kind === "home" || page.kind === "download") {
+    // Localized like the page: the app entity of /fr/ points at /fr/, not at the English home.
+    const appUrl = absolute(localizePath("/", locale));
     graph.push({
       "@type": "SoftwareApplication",
-      "@id": `${SITE_URL}/#app`,
+      "@id": `${appUrl}#app`,
       name: "tensai",
-      url: absolute("/"),
+      url: appUrl,
+      inLanguage: locale,
       description,
       operatingSystem: "Android 10+",
       applicationCategory: "MobileApplication",
       license: APACHE_LICENSE,
       isAccessibleForFree: true,
       image: absolute("/logo.png"),
+      ...(screenshots.length ? { screenshot: screenshots } : {}),
+      sameAs: [`${GITHUB_ORG}/tensai`, TENSAI_RELEASES],
       publisher: { "@id": ORG_ID },
       ...(LAUNCHED ? {
         softwareVersion: APP_VERSION,
@@ -158,6 +164,23 @@ export function jsonLd(page: Page, locale: Locale, description: string) {
       runtimePlatform: "Android",
       license: APACHE_LICENSE,
       publisher: { "@id": ORG_ID },
+    });
+  }
+
+  if (page.kind === "docs") {
+    const article = docs[locale].articles[slugs.find((s) => routes[s] === page.path)!];
+    graph.push({
+      "@type": "TechArticle",
+      "@id": `${url}#article`,
+      headline: article.seoTitle ?? article.title,
+      description,
+      url,
+      mainEntityOfPage: url,
+      inLanguage: locale,
+      dateModified: lastmod(url.slice(SITE_URL.length)),
+      author: { "@id": ORG_ID },
+      publisher: { "@id": ORG_ID },
+      isPartOf: { "@id": SITE_ID },
     });
   }
 
