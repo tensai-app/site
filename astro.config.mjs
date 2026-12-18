@@ -1,6 +1,7 @@
 import { defineConfig } from "astro/config";
 import sitemap from "@astrojs/sitemap";
 import { readFileSync } from "node:fs";
+import { lastmod } from "./src/i18n/lastmod.ts";
 
 // Routes not built yet and error pages stay out of the sitemap.
 const pending = readFileSync(new URL("./scripts/pending-routes.txt", import.meta.url), "utf8")
@@ -37,6 +38,8 @@ export default defineConfig({
     sitemap({
       i18n: { defaultLocale: "en", locales: { en: "en", fr: "fr" } },
       filter: (page) => !excluded(page),
+      // Date of the last commit on the page content (build date outside a git checkout).
+      serialize: (item) => ({ ...item, lastmod: lastmod(new URL(item.url).pathname) }),
     }),
   ],
 });
