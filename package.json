@@ -35,7 +35,7 @@
     "@capsizecss/metrics": "4.5.0",
     "@capsizecss/unpack": "4.0.1",
     "@emnapi/runtime": "1.11.3",
-    "@lhci/cli": "0.17.0",
+    "@lhci/cli": "0.18.0",
     "typescript": "6.0.3"
   },
   "pnpm": {
