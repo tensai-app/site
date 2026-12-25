@@ -329,7 +329,7 @@ const en: DocsLocale = {
                 ["Notifications and messages (off by default)", "Reads your recent notifications and your SMS, and replies to a notification. Needs Android's Notification access for notifications and the SMS permission for SMS. What it reads and keeps is on the [privacy page](/privacy/#notifications)."],
               ],
             },
-            { t: "shot", name: "tools-tiers", alt: "Settings, Tools: On this phone, Phone actions and Internet, each with its switch, and the warning about where Internet requests go", caption: "Settings, Tools: one switch per tier." },
+            { t: "shot", name: "tools-tiers", alt: "Settings, Tools: On this phone, Phone actions, Internet with the warning about where its requests go, and Notifications and messages, each with its switch", caption: "Settings, Tools: one switch per group." },
             { t: "p", x: "Each chat has its own switch too: Conversation settings, Tools, Let the model use tools in this chat." },
             { t: "shot", name: "chat-tools", alt: "The Conversation settings sheet: Instructions, the Thinking toggle, response style, Sampling, the Tools toggle and Max response length", caption: "Conversation settings: the Tools switch of this chat." },
           ],
@@ -351,6 +351,7 @@ const en: DocsLocale = {
             { t: "ul", items: ["Deleting a fact from memory, opening a link and replying to a notification ask for your answer in the chat, with Deny and Allow. A reply shows the app, the conversation and the exact text, every time. Stop cancels the whole turn.", "After a chat has read something personal (notifications, SMS, contacts, calendar, clipboard, past chats, or a draft to a contact by name), every Internet call and phone action in it asks first.", "Drafts and calendar events are finished by you, in the app tensai opens: you send the SMS or e-mail, you save the event. A timer, an alarm, the torch and media playback act at once.", "Remembering a fact or listing the memory does not ask, but every call is shown. You can forget everything in Settings, Memory.", "A tool you turned off is not offered to the model at all."] },
             { t: "shot", name: "tool", alt: "A confirmation card in the chat: tensai wants to forget the fact “my favourite tea is genmaicha”, with Deny and Allow", caption: "tensai asks before it deletes, and names what goes. Deny, or Allow." },
             { t: "p", x: "Tapping a link in a reply shows its full address first, with the real domain in bold, and Cancel, Copy address or Open. A link whose text already is its full address opens at once, unless the chat has read something personal." },
+            { t: "shot", name: "link-dialog", alt: "The Open this link? dialog over a chat: github.com in bold, then the full address of the release notes, with Cancel, Copy address and Open", caption: "A tap on the link Release notes: the domain and the full address, before anything opens." },
           ],
         },
         {
@@ -368,6 +369,14 @@ const en: DocsLocale = {
           blocks: [
             { t: "p", x: "Swipe a chat left in the Chats list to delete it. Chat deleted shows for 5 seconds with Undo." },
             { t: "shot", name: "swipe-delete", alt: "The Chats list after a swipe, with the Chat deleted snackbar and its Undo button", caption: "Swipe a chat left to delete it, Undo for 5 seconds." },
+          ],
+        },
+        {
+          id: "backup",
+          h: "Back up your chats",
+          blocks: [
+            { t: "p", x: "Settings, Storage, Back up chats with Android is off by default. Turned on, it adds your chats, memory facts, tool results and global instructions to Android's backup, in this phone's Google account, where Android keeps at most 25 MB per app. A transfer to a new phone takes them either way: see the [privacy page](/privacy/#backup)." },
+            { t: "shot", name: "backup-switch", alt: "Settings, Storage: the Back up chats with Android switch, turned off, with the note on what it adds to Android's backup", caption: "Settings, Storage: the backup switch, off by default." },
           ],
         },
         {
@@ -431,6 +440,7 @@ const en: DocsLocale = {
             { t: "numbers" },
             { t: "p", x: "The ~5.5 tok/s above is measured end to end in the app. This table is the engine's own benchmark, the one on the [llama.kt page](/llama-kt/): Qwen3-1.7B reads 5.9 tok/s on CPU there, so the two differ." },
             { t: "p", x: "To measure your own phone, load a model, then Settings, This device, Benchmark. It takes about 2 to 5 minutes, uses no tools and no network, and gives a report to copy." },
+            { t: "shot", name: "benchmark", alt: "This device, Benchmark: the result as text, with the phone, the model, the backend and the speeds at three context sizes, and the Copy and Run again buttons", caption: "One run of LFM3-1.7B Q4_K_M on an OPPO CPH2251, CPU, 2 threads, charging: decode at 10.9, 10.4 and 10.0 tok/s with 256, 1024 and 2048 tokens of context." },
             { t: "measured" },
           ],
         },
@@ -765,7 +775,7 @@ const fr: DocsLocale = {
                 ["Notifications et messages (désactivé par défaut)", "Lit tes notifications récentes et tes SMS, et répond à une notification. Il faut l'accès aux notifications d'Android pour les notifications et la permission SMS pour les SMS. Ce qu'il lit et garde est décrit sur la [page de confidentialité](/privacy/#notifications)."],
               ],
             },
-            { t: "shot", name: "tools-tiers", alt: "Paramètres, Outils : Sur ce téléphone, Actions du téléphone et Internet, chacun avec son interrupteur, et l'avertissement sur la destination des requêtes Internet", caption: "Paramètres, Outils : un interrupteur par niveau." },
+            { t: "shot", name: "tools-tiers", alt: "Paramètres, Outils : Sur ce téléphone, Actions du téléphone, Internet avec l'avertissement sur la destination de ses requêtes, et Notifications et messages, chacun avec son interrupteur", caption: "Paramètres, Outils : un interrupteur par groupe." },
             { t: "p", x: "Chaque chat a aussi son propre interrupteur : Paramètres de la conversation, Outils, Laisser le modèle utiliser des outils dans ce chat." },
             { t: "shot", name: "chat-tools", alt: "La feuille Paramètres de la conversation : Instructions, l'interrupteur de réflexion, le style de réponse, l'échantillonnage, l'interrupteur Outils et la longueur maximale de réponse", caption: "Paramètres de la conversation : l'interrupteur Outils de ce chat." },
           ],
@@ -787,6 +797,7 @@ const fr: DocsLocale = {
             { t: "ul", items: ["Supprimer un fait de la mémoire, ouvrir un lien et répondre à une notification demandent ta réponse dans le chat, avec Refuser et Autoriser. Une réponse affiche l'appli, la conversation et le texte exact, à chaque fois. Stop annule tout le tour.", "Une fois qu'un chat a lu quelque chose de personnel (notifications, SMS, contacts, agenda, presse-papiers, anciens chats, ou un brouillon pour un contact désigné par son nom), chaque appel Internet et chaque action du téléphone y demande d'abord.", "C'est toi qui termines les brouillons et les évènements, dans l'appli que tensai ouvre : tu envoies le SMS ou l'e-mail, tu enregistres l'évènement. Un minuteur, une alarme, la lampe torche et la lecture multimédia agissent tout de suite.", "Retenir un fait ou lister la mémoire ne demande rien, mais chaque appel est affiché. Tu peux tout oublier dans Paramètres, Mémoire.", "Un outil que tu as désactivé n'est pas du tout proposé au modèle."] },
             { t: "shot", name: "tool", alt: "Une carte de confirmation dans le chat : tensai veut oublier le fait « my favourite tea is genmaicha », avec Refuser et Autoriser", caption: "tensai demande avant de supprimer, et dit ce qui part. Refuser, ou Autoriser." },
             { t: "p", x: "Toucher un lien dans une réponse affiche d'abord son adresse complète, avec le vrai domaine en gras, et Annuler, Copier l'adresse ou Ouvrir. Un lien dont le texte est déjà son adresse complète s'ouvre directement, sauf si le chat a lu quelque chose de personnel." },
+            { t: "shot", name: "link-dialog", alt: "La boîte Ouvrir ce lien ? au-dessus d'un chat : github.com en gras, puis l'adresse complète des notes de version, avec Annuler, Copier l'adresse et Ouvrir", caption: "Un toucher sur le lien Release notes : le domaine et l'adresse complète, avant que rien ne s'ouvre." },
           ],
         },
         {
@@ -804,6 +815,14 @@ const fr: DocsLocale = {
           blocks: [
             { t: "p", x: "Glisse un chat vers la gauche dans la liste des chats pour le supprimer. Discussion supprimée s'affiche 5 secondes, avec Annuler." },
             { t: "shot", name: "swipe-delete", alt: "La liste des chats après un glissement, avec la barre Discussion supprimée et son bouton Annuler", caption: "Glisse un chat vers la gauche pour le supprimer, Annuler pendant 5 secondes." },
+          ],
+        },
+        {
+          id: "backup",
+          h: "Sauvegarder tes chats",
+          blocks: [
+            { t: "p", x: "Paramètres, Stockage, Sauvegarder les conversations avec Android est désactivé par défaut. Activé, il ajoute tes chats, faits mémorisés, résultats d'outils et instructions générales à la sauvegarde Android, dans le compte Google de ce téléphone, où Android garde au plus 25 Mo par application. Un transfert vers un nouveau téléphone les emporte dans tous les cas : voir la [page de confidentialité](/privacy/#backup)." },
+            { t: "shot", name: "backup-switch", alt: "Paramètres, Stockage : l'interrupteur Sauvegarder les conversations avec Android, désactivé, avec la note sur ce qu'il ajoute à la sauvegarde Android", caption: "Paramètres, Stockage : l'interrupteur de sauvegarde, désactivé par défaut." },
           ],
         },
         {
@@ -867,6 +886,7 @@ const fr: DocsLocale = {
             { t: "numbers" },
             { t: "p", x: "Les ~5,5 tok/s ci-dessus sont mesurés de bout en bout dans l'app. Ce tableau est le benchmark du moteur seul, celui de la [page llama.kt](/llama-kt/) : Qwen3-1.7B y fait 5,9 tok/s sur CPU, les deux diffèrent donc." },
             { t: "p", x: "Pour mesurer ton téléphone, charge un modèle, puis Paramètres, Cet appareil, Benchmark. Il faut environ 2 à 5 minutes, sans outils ni réseau, et le résultat est un rapport à copier." },
+            { t: "shot", name: "benchmark", alt: "Cet appareil, Benchmark : le résultat en texte, avec le téléphone, le modèle, le backend et les vitesses à trois tailles de contexte, et les boutons Copier et Relancer", caption: "Un seul passage de LFM3-1.7B Q4_K_M sur un OPPO CPH2251, CPU, 2 threads, en charge : decode à 10,9, 10,4 et 10,0 tok/s avec 256, 1024 et 2048 tokens de contexte." },
             { t: "measured" },
           ],
         },
