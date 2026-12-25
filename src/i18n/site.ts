@@ -33,5 +33,5 @@ export const LEGAL = {
   publisherPhone: "",
   hostPhone: "+1 650 319 8930",
   /** ISO date of the last edit of the privacy policy and the legal notice. */
-  updated: "2026-12-17",
+  updated: "2026-12-25",
 };

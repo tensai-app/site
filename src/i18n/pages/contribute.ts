@@ -7,10 +7,8 @@ const en = {
   test: {
     heading: "Test on your phone",
     intro: "No code needed. Five minutes and a GitHub account.",
-    pendingNote:
-      "The benchmark ships in the version after v{version}, which is the current release. Until that version is out, the Benchmark entry is not in the app.",
     steps: [
-      { text: "Install the APK from GitHub releases, in a version that has the benchmark.", linkLabel: "Open releases" },
+      { text: "Install the APK from GitHub releases, version 0.3.7 or newer.", linkLabel: "Open releases" },
       { text: "Load a model.", linkLabel: "" },
       { text: "Settings, This device, Benchmark. Run it (2 to 5 minutes, you can stop it), then tap Copy.", linkLabel: "" },
       { text: "Open a Device report issue and paste what you copied.", linkLabel: "Open a Device report" },
@@ -56,10 +54,8 @@ const fr: typeof en = {
   test: {
     heading: "Tester sur ton téléphone",
     intro: "Pas de code. Cinq minutes et un compte GitHub.",
-    pendingNote:
-      "Le benchmark arrive dans la version après la v{version}, qui est la version actuelle. Tant qu'elle n'est pas sortie, l'entrée Benchmark n'est pas dans l'app.",
     steps: [
-      { text: "Installe l'APK depuis les releases GitHub, dans une version qui a le benchmark.", linkLabel: "Ouvrir les releases" },
+      { text: "Installer l'APK depuis les releases GitHub, en version 0.3.7 ou plus récente.", linkLabel: "Ouvrir les releases" },
       { text: "Charge un modèle.", linkLabel: "" },
       { text: "Paramètres, Cet appareil, Benchmark. Lance-le (2 à 5 minutes, tu peux l'arrêter), puis touche Copier.", linkLabel: "" },
       { text: "Ouvre une issue Device report et colles-y ce que tu as copié.", linkLabel: "Ouvrir un Device report" },

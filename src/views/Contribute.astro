@@ -3,7 +3,6 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import Icon from "../components/Icon.astro";
 import { contribute } from "../i18n/pages/contribute";
 import { GITHUB_ORG, TENSAI_RELEASES } from "../i18n/site";
-import { RELEASE } from "../data/release";
 import type { Locale } from "../i18n";
 
 interface Props {
@@ -25,7 +24,6 @@ const repoNames = ["tensai", "llama.kt", "site"];
 
       <h2 id="test">{c.test.heading}</h2>
       <p>{c.test.intro}</p>
-      <p class="pending">{c.test.pendingNote.replace("{version}", RELEASE.version)}</p>
       <ol>
         {
           c.test.steps.map((s, i) => (
@@ -105,10 +103,5 @@ const repoNames = ["tensai", "llama.kt", "site"];
   .lead {
     color: var(--text-secondary);
     font-size: 1.125rem;
-  }
-
-  .pending {
-    padding-left: 1rem;
-    border-left: 3px solid var(--primary);
   }
 </style>

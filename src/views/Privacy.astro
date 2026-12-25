@@ -33,6 +33,9 @@ const summaryIcons = ["smartphone", "person_off", "wifi_off"] as const;
       <h2 id="stays">{c.stays.heading}</h2>
       {c.stays.paragraphs.map((p) => <p>{p}</p>)}
 
+      <h2 id="notifications">{c.personal.heading}</h2>
+      {c.personal.paragraphs.map((p) => <p>{p}</p>)}
+
       <h2 id="leaves">{c.leaves.heading}</h2>
       <p>{c.leaves.intro}</p>
       <dl>
@@ -46,6 +49,9 @@ const summaryIcons = ["smartphone", "person_off", "wifi_off"] as const;
         }
       </dl>
       <p>{c.leaves.outro}</p>
+
+      <h2 id="backup">{c.backup.heading}</h2>
+      {c.backup.paragraphs.map((p) => <p>{p}</p>)}
 
       <h2 id="permissions">{c.permissions.heading}</h2>
       <p>{c.permissions.intro}</p>

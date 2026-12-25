@@ -124,7 +124,7 @@ const en: DocsLocale = {
           h: "First launch",
           blocks: [
             { t: "p", x: "tensai starts with a short setup: theme and language. Then it suggests a first model that fits your phone, or lets you import a GGUF file you already have." },
-            { t: "shot", name: "welcome", alt: "The welcome screen of tensai: Welcome to tensai, with the Theme and Language options, Continue and Skip", caption: "The welcome screen: a local AI agent, running fully on your phone. Theme and language are set here." },
+            { t: "shot", name: "welcome", alt: "The welcome screen of tensai: Welcome to tensai, with the Theme and Language options, Continue and Skip", caption: "The welcome screen: a local AI agent, with a model that runs on your phone, not on a server. Theme and language are set here." },
             { t: "p", x: "Next: [choose your first model](/docs/first-model/)." },
           ],
         },
@@ -132,6 +132,7 @@ const en: DocsLocale = {
           id: "updates",
           h: "Updates",
           blocks: [
+            { t: "p", x: "tensai asks once whether it may look for new versions. If you say yes, it asks GitHub at most once a day, when it starts, and a card above the chat offers Update, Later or Skip this version. Update downloads the APK, checks its SHA-256 and signature, and Android asks you to confirm. The first time, you also allow tensai to install apps in Android settings. Change your answer in Settings, About, Check for updates." },
             { t: "p", x: "Updates are new APKs on the GitHub releases, with their checksums and release notes. [Obtainium](/download/#update-h) can watch them and update tensai for you. F-Droid is not available yet." },
             { t: "p", x: "What changed in each version is on the [changelog](/changelog/), and in the app under Settings, About, Version." },
             { t: "shot", name: "whats-new", alt: "The What's new screen of tensai, with the release notes of the installed version", caption: "What's new, from Settings, About, Version: the notes of the installed version." },
@@ -149,7 +150,7 @@ const en: DocsLocale = {
           id: "start",
           h: "Start small",
           blocks: [
-            { t: "p", x: "On first launch tensai suggests the biggest model of its built-in list that runs well on your phone, judged on your RAM, or the smallest one if none does. The other models of the list sit under it, each with its own verdict." },
+            { t: "p", x: "On first launch tensai offers Llama 3.2 1B, LFM3 1.7B and Qwen3 4B. It suggests the biggest of them that runs well on your phone, judged on your RAM, or the smallest if none does: where LFM3 1.7B runs well, it is the suggestion. The others sit under it, each with its own verdict. Qwen3 1.7B and the rest of the built-in list are in Discover." },
             { t: "p", x: "Models of 1 to 2 billion parameters are the comfortable ones. Move up once you know how your phone handles them." },
             { t: "note", title: "The fit check does the maths", x: "tensai compares each model with your phone's memory and shows Runs well, Tight fit or Won't fit before anything downloads." },
           ],
@@ -197,6 +198,7 @@ const en: DocsLocale = {
               ],
             },
             { t: "p", x: "Two more labels exist: Not supported, when the engine does not know the model's architecture yet, and Draft model, for speculative decoding heads that cannot run alone. Neither has a way to load." },
+            { t: "p", x: "A Q2_K file of a model under 4 billion parameters is also flagged Low quality at this size: its output is often incoherent." },
             { t: "p", x: "A red light does not forbid anything: Load anyway is there, kept quiet on purpose. On the model's detail page, Estimated memory shows the number behind the light." },
             { t: "shot", name: "model-detail", alt: "Model details of a loaded model, On this device: Estimated memory with the memory available, Backend, File location, Saved sessions and Unload", caption: "A model's details: Estimated memory with what is available, and the backend." },
           ],
@@ -206,6 +208,7 @@ const en: DocsLocale = {
           h: "In the app",
           blocks: [
             { t: "p", x: "Open the model picker from the chip in the input bar. Each model shows its quantization, file size, backend and fit for this phone. Manage models and Discover models are under the list." },
+            { t: "ul", items: ["Loading or unloading a model stops the reply in progress, which keeps the text written so far.", "A message sent while another chat is answering waits its turn. If the model is unloaded or changed first, it shows not sent, tap to send.", "With no model loaded, Regenerate, Try again and sending a message that was not sent open the model picker."] },
             { t: "shot", name: "picker", alt: "The model picker of tensai: the loaded model with a check, another model marked Tight fit, then Manage models and Discover models", caption: "The model picker. Each model shows its quantization, size and backend, with a check on the loaded one and the fit label on the others." },
             { t: "p", x: "In Discover, Recommended for your device comes first, and the Fits my phone filter hides what would not load. See [Download from Hugging Face](/docs/huggingface/)." },
           ],
@@ -309,20 +312,21 @@ const en: DocsLocale = {
     tools: {
       title: "Tools and permissions",
       seoTitle: "Agent tools and permissions on Android",
-      description: "The three tiers of tensai's tools: on the phone, phone actions, Internet. What asks before it acts, what leaves the phone, and the Android permissions.",
-      lead: "The model can call tools. You decide which tiers it may use, and what leaves the phone is limited to the Internet one.",
+      description: "tensai's tools: on the phone, phone actions, Internet, notifications and messages. What asks before it acts, what leaves the phone, and the permissions.",
+      lead: "The model can call tools. You decide which groups it may use. Internet, and notifications and messages, are off until you turn them on.",
       sections: [
         {
           id: "tiers",
-          h: "The three tiers",
+          h: "The four groups",
           blocks: [
-            { t: "p", x: "Settings, Tools has one switch per tier. Tools are only offered to models whose chat template supports them, and each call shows as a card in the chat: tap it to see its inputs and its output." },
+            { t: "p", x: "Settings, Tools has one switch per group. Tools are only offered to models whose chat template supports them, and each call shows as a card in the chat: tap it to see its inputs and its output." },
             {
               t: "dl",
               items: [
                 ["On this phone (on by default)", "Date and time (also in another place: \"what time is it in Tokyo\"), calculator, unit converter, time zones, device info, search in your chats, memory, ask you a question, clipboard, torch. No network, no permission."],
-                ["Phone actions (on by default)", "Opens the right app with the result ready: a timer or an alarm in Clock, an event in Calendar, a draft in Messages or in your mail app, another app, a link, the media player. Also reads your contacts, your calendar and your approximate location when you ask, which needs Android permissions."],
+                ["Phone actions (on by default)", "Opens the right app with the result ready: a timer or an alarm in Clock, an event in Calendar, a draft in Messages or in your mail app, another app, a link. Controls media playback. Also reads your contacts, your calendar and your approximate location when you ask, which needs Android permissions."],
                 ["Internet (off by default)", "Web search, reading one web page, weather, Wikipedia."],
+                ["Notifications and messages (off by default)", "Reads your recent notifications and your SMS, and replies to a notification. Needs Android's Notification access for notifications and the SMS permission for SMS. What it reads and keeps is on the [privacy page](/privacy/#notifications)."],
               ],
             },
             { t: "shot", name: "tools-tiers", alt: "Settings, Tools: On this phone, Phone actions and Internet, each with its switch, and the warning about where Internet requests go", caption: "Settings, Tools: one switch per tier." },
@@ -337,14 +341,16 @@ const en: DocsLocale = {
             { t: "p", x: "When the first message asks for creative writing (a story, poem, song, essay, dialogue), the model answers without tools. Every other message gets the tools you enabled. It is a word rule, in English and in French, not a model's guess." },
             { t: "p", x: "After two tool steps in a row fail or are refused, tensai stops offering tools for that reply." },
             { t: "p", x: "With thinking on, the reasoning budget follows the message: a simple one gets a short budget (256 tokens), a multi-step problem, like a long message with numbers, gets the full one (1024). With thinking off, nothing changes." },
+            { t: "p", x: "In one reply, the model can call tools as long as the context has room for their results, at most 20 times, and at most 5 of those calls can do more than read." },
           ],
         },
         {
           id: "asks",
           h: "What asks first",
           blocks: [
-            { t: "ul", items: ["Deleting a fact from memory and opening a link ask for your answer in the chat, with Deny and Allow. Stop cancels the whole turn.", "A phone action opens the other app with a draft, and you validate there. tensai never sends a message itself.", "Remembering a fact or listing the memory does not ask, but every call is shown. You can forget everything in Settings, Memory.", "A tool you turned off is not offered to the model at all."] },
+            { t: "ul", items: ["Deleting a fact from memory, opening a link and replying to a notification ask for your answer in the chat, with Deny and Allow. A reply shows the app, the conversation and the exact text, every time. Stop cancels the whole turn.", "After a chat has read something personal (notifications, SMS, contacts, calendar, clipboard, past chats, or a draft to a contact by name), every Internet call and phone action in it asks first.", "Drafts and calendar events are finished by you, in the app tensai opens: you send the SMS or e-mail, you save the event. A timer, an alarm, the torch and media playback act at once.", "Remembering a fact or listing the memory does not ask, but every call is shown. You can forget everything in Settings, Memory.", "A tool you turned off is not offered to the model at all."] },
             { t: "shot", name: "tool", alt: "A confirmation card in the chat: tensai wants to forget the fact “my favourite tea is genmaicha”, with Deny and Allow", caption: "tensai asks before it deletes, and names what goes. Deny, or Allow." },
+            { t: "p", x: "Tapping a link in a reply shows its full address first, with the real domain in bold, and Cancel, Copy address or Open. A link whose text already is its full address opens at once, unless the chat has read something personal." },
           ],
         },
         {
@@ -373,9 +379,11 @@ const en: DocsLocale = {
               t: "dl",
               items: [
                 ["Notifications", "Model load progress, and the notification shown while tensai keeps the model loaded in the background."],
-                ["Contacts (read)", "To pick the right person for a message draft."],
+                ["Contacts (read)", "To pick the right person for a message draft, and to name the senders of your SMS."],
                 ["Calendar (read)", "When you ask about your schedule. Adding an event goes through your calendar app."],
                 ["Location (approximate)", "Weather and questions about \"here\", to about 1 km."],
+                ["SMS (read)", "Reading your SMS, with Notifications and messages on."],
+                ["Notification access", "Reading and replying to notifications. You turn it on in Android's own screen, opened from Settings, Tools."],
               ],
             },
           ],
@@ -384,13 +392,13 @@ const en: DocsLocale = {
           id: "leaves",
           h: "What leaves the phone",
           blocks: [
-            { t: "p", x: "Only the Internet tier, and only once you turn it on. Each call shows where it went. The model writes the query from the whole conversation, so a search can contain anything that is in the chat, including the result of another tool." },
+            { t: "p", x: "Among the tools, only the Internet ones use the network, and only once you turn them on. A reply you approve goes out through the messaging app. Each Internet call shows where it went. The model writes the query from the whole conversation, so a search can contain anything that is in the chat, including the result of another tool." },
             { t: "shot", name: "internet-on", alt: "The Internet screen: Use the internet switched on, the warning about where requests go, the search provider choice and the list of Internet tools", caption: "Settings, Tools, Internet: the warning, the search provider, the tools." },
             {
               t: "dl",
               items: [
-                ["Web search", "Your search provider: DuckDuckGo by default and without a key, with Wikipedia and Marginalia as fallbacks, or Brave (API key, monthly free credit, card required) or Tavily (API key, 1,000 free searches a month, no card), as Settings describes them. The key is stored on the phone."],
-                ["Reading a page", "The site of the page, over HTTPS, as a normal request."],
+                ["Web search", "The model gets back a list of pages, titles and links, to read one by one. Your search provider: DuckDuckGo by default and without a key, with Wikipedia and Marginalia as fallbacks, or Brave (API key, monthly free credit, card required) or Tavily (API key, 1,000 free searches a month, no card), as Settings describes them. The key is stored on the phone."],
+                ["Reading a page", "The site of the page, over HTTPS, as a normal request. When the model says what it is looking for, it gets those passages rather than the start of the page."],
                 ["Weather", "Open-Meteo, with the place you asked about or your approximate location."],
                 ["Wikipedia", "The title or the term looked up."],
               ],
@@ -422,6 +430,7 @@ const en: DocsLocale = {
             { t: "p", x: "Your phone will differ. These are numbers, not promises. A report from yours is how they widen: see [Contribute](/contribute/)." },
             { t: "numbers" },
             { t: "p", x: "The ~5.5 tok/s above is measured end to end in the app. This table is the engine's own benchmark, the one on the [llama.kt page](/llama-kt/): Qwen3-1.7B reads 5.9 tok/s on CPU there, so the two differ." },
+            { t: "p", x: "To measure your own phone, load a model, then Settings, This device, Benchmark. It takes about 2 to 5 minutes, uses no tools and no network, and gives a report to copy." },
             { t: "measured" },
           ],
         },
@@ -468,11 +477,23 @@ const en: DocsLocale = {
               items: [
                 {
                   q: "Does it work offline?",
-                  a: "Yes, once a model is on the phone. Chat, reasoning and the tools of the phone need no connection: what you type is processed on the device and is not sent anywhere to generate a reply. Only downloading a model and the Internet tools need the network.",
+                  a: "Yes, once a model is on the phone. Chat, reasoning and the tools of the phone need no connection: what you type is processed on the device and is not sent anywhere to generate a reply. Only downloading a model, the Internet tools and, if you accepted it, the update check need the network.",
                 },
                 {
                   q: "Where does my data go?",
-                  a: "Nowhere by default. Models, chats, memory and settings stay on the phone, and there is no account and no telemetry. A request leaves only to download a model (Hugging Face) or, if you turned them on, for the Internet tools. The details are on the [privacy page](/privacy/).",
+                  a: "Models, chats, memory and settings stay on the phone, and there is no account and no telemetry. tensai makes a request only to download a model (Hugging Face) and, if you turned them on, for the Internet tools and the update check (GitHub). Android's own backup takes your chats only if you turn that on, and a transfer to a new phone takes them. The details are on the [privacy page](/privacy/).",
+                },
+                {
+                  q: "Can tensai read my messages?",
+                  a: "Only if you turn on Notifications and messages in Settings, Tools, which is off by default, and grant what Android asks. It can then read recent notifications and SMS, on the phone, and reply to a notification after you approve the exact text. The details are on the [privacy page](/privacy/#notifications).",
+                },
+                {
+                  q: "Are my chats backed up?",
+                  a: "Not to the cloud, unless you turn on Back up chats with Android in Settings, Storage. A transfer to a new phone takes them either way. Before version 0.3.7, Android could include them in its backup.",
+                },
+                {
+                  q: "Why did a reply stop in the middle?",
+                  a: "Under the reply, tensai says why: cut off at limit means it reached the max response length, set in Conversation settings. Cut off, conversation full means the context has no room left. A reply also stops when a model is loaded or unloaded.",
                 },
                 {
                   q: "Why is it slow on my phone?",
@@ -539,7 +560,7 @@ const fr: DocsLocale = {
           h: "Premier lancement",
           blocks: [
             { t: "p", x: "tensai démarre par un court réglage : thème et langue. Puis il propose un premier modèle qui tient sur ton téléphone, ou te laisse importer un fichier GGUF que tu as déjà." },
-            { t: "shot", name: "welcome", alt: "L'écran d'accueil de tensai : Bienvenue sur tensai, avec les options Thème et Langue, Continuer et Passer", caption: "L'écran d'accueil : un agent IA local, qui tourne entièrement sur le téléphone. Le thème et la langue se règlent ici." },
+            { t: "shot", name: "welcome", alt: "L'écran d'accueil de tensai : Bienvenue sur tensai, avec les options Thème et Langue, Continuer et Passer", caption: "L'écran d'accueil : un agent IA local, dont le modèle tourne sur le téléphone, pas sur un serveur. Le thème et la langue se règlent ici." },
             { t: "p", x: "Ensuite : [choisir son premier modèle](/docs/first-model/)." },
           ],
         },
@@ -547,6 +568,7 @@ const fr: DocsLocale = {
           id: "updates",
           h: "Mises à jour",
           blocks: [
+            { t: "p", x: "tensai demande une fois s'il peut chercher les nouvelles versions. Si tu dis oui, il interroge GitHub au plus une fois par jour, à son lancement, et une carte au-dessus du chat propose Mettre à jour, Plus tard ou Ignorer cette version. Mettre à jour télécharge l'APK, vérifie son SHA-256 et sa signature, et Android te demande de confirmer. La première fois, tu autorises aussi tensai à installer des applis dans les réglages Android. Change ta réponse dans Paramètres, À propos, Rechercher les mises à jour." },
             { t: "p", x: "Les mises à jour sont de nouveaux APK sur les releases GitHub, avec leurs sommes de contrôle et leurs notes de version. [Obtainium](/download/#update-h) peut les surveiller et mettre tensai à jour pour toi. F-Droid n'est pas encore disponible." },
             { t: "p", x: "Ce qui change à chaque version est dans le [changelog](/changelog/), et dans l'app sous Paramètres, À propos, Version." },
             { t: "shot", name: "whats-new", alt: "L'écran Nouveautés de tensai, avec les notes de la version installée", caption: "Nouveautés, depuis Paramètres, À propos, Version : les notes de la version installée." },
@@ -564,7 +586,7 @@ const fr: DocsLocale = {
           id: "start",
           h: "Commencer petit",
           blocks: [
-            { t: "p", x: "Au premier lancement, tensai propose le plus gros modèle de sa liste intégrée qui fonctionne bien sur ton téléphone, jugé sur ta RAM, ou le plus petit si aucun ne convient. Les autres modèles de la liste sont dessous, chacun avec son verdict." },
+            { t: "p", x: "Au premier lancement, tensai propose Llama 3.2 1B, LFM3 1.7B et Qwen3 4B. Il suggère le plus gros des trois qui fonctionne bien sur ton téléphone, jugé sur ta RAM, ou le plus petit si aucun ne convient : là où LFM3 1.7B fonctionne bien, c'est lui. Les autres sont dessous, chacun avec son verdict. Qwen3 1.7B et le reste de la liste intégrée sont dans Découvrir." },
             { t: "p", x: "Les modèles de 1 à 2 milliards de paramètres sont les plus à l'aise. Monte quand tu sais comment ton téléphone les encaisse." },
             { t: "note", title: "Le test d'adéquation fait le calcul", x: "tensai compare chaque modèle à la mémoire de ton téléphone et affiche Fonctionne bien, Juste ou Ne tiendra pas avant tout téléchargement." },
           ],
@@ -612,6 +634,7 @@ const fr: DocsLocale = {
               ],
             },
             { t: "p", x: "Deux autres étiquettes existent : Non pris en charge, quand le moteur ne connaît pas encore l'architecture du modèle, et Modèle brouillon, pour les têtes de décodage spéculatif qui ne tournent pas seules. Aucune des deux ne peut se charger." },
+            { t: "p", x: "Un fichier Q2_K d'un modèle de moins de 4 milliards de paramètres est en plus signalé Quantification trop faible pour cette taille : sa sortie est souvent incohérente." },
             { t: "p", x: "Un voyant rouge n'interdit rien : Charger quand même est là, discret exprès. Dans la fiche du modèle, Mémoire estimée montre le chiffre derrière le voyant." },
             { t: "shot", name: "model-detail", alt: "Détails d'un modèle chargé, Sur cet appareil : Mémoire estimée avec la mémoire disponible, Backend, Emplacement du fichier, Sessions enregistrées et Décharger", caption: "Les détails d'un modèle : la Mémoire estimée avec ce qui est disponible, et le backend." },
           ],
@@ -621,6 +644,7 @@ const fr: DocsLocale = {
           h: "Dans l'app",
           blocks: [
             { t: "p", x: "Ouvre le sélecteur de modèle depuis la puce de la barre de saisie. Chaque modèle montre sa quantification, la taille du fichier, le backend et l'adéquation pour ce téléphone. Gérer les modèles et Découvrir des modèles sont sous la liste." },
+            { t: "ul", items: ["Charger ou décharger un modèle arrête la réponse en cours, qui garde le texte déjà écrit.", "Un message envoyé pendant qu'un autre chat répond attend son tour. Si le modèle est déchargé ou changé avant, il affiche non envoyé, toucher pour envoyer.", "Sans modèle chargé, Régénérer, Réessayer et l'envoi d'un message non envoyé ouvrent le sélecteur de modèle."] },
             { t: "shot", name: "picker", alt: "Le sélecteur de modèle de tensai : le modèle chargé avec une coche, un autre modèle marqué Juste, puis Gérer les modèles et Découvrir des modèles", caption: "Le sélecteur de modèle. Chaque modèle montre sa quantification, sa taille et son backend, avec une coche sur le modèle chargé et l'étiquette d'adéquation sur les autres." },
             { t: "p", x: "Dans Découvrir, Recommandés pour cet appareil vient en premier, et le filtre Tient sur mon téléphone cache ce qui ne chargerait pas. Voir [Télécharger depuis Hugging Face](/docs/huggingface/)." },
           ],
@@ -724,20 +748,21 @@ const fr: DocsLocale = {
     tools: {
       title: "Outils et permissions",
       seoTitle: "Outils et permissions de l'agent sur Android",
-      description: "Les trois niveaux d'outils de tensai : sur le téléphone, actions du téléphone, Internet. Ce qui demande avant d'agir, ce qui sort, et les permissions Android.",
-      lead: "Le modèle peut appeler des outils. Tu décides des niveaux qu'il peut utiliser, et ce qui sort du téléphone se limite à celui d'Internet.",
+      description: "Les outils de tensai : sur le téléphone, actions du téléphone, Internet, notifications et messages. Ce qui demande d'abord, ce qui sort, les permissions.",
+      lead: "Le modèle peut appeler des outils. Tu décides des groupes qu'il peut utiliser. Internet, comme les notifications et messages, reste désactivé tant que tu ne l'actives pas.",
       sections: [
         {
           id: "tiers",
-          h: "Les trois niveaux",
+          h: "Les quatre groupes",
           blocks: [
-            { t: "p", x: "Paramètres, Outils a un interrupteur par niveau. Les outils ne sont proposés qu'aux modèles dont le modèle de chat les gère, et chaque appel apparaît comme une carte dans le chat : touche-la pour voir ses entrées et sa sortie." },
+            { t: "p", x: "Paramètres, Outils a un interrupteur par groupe. Les outils ne sont proposés qu'aux modèles dont le modèle de chat les gère, et chaque appel apparaît comme une carte dans le chat : touche-la pour voir ses entrées et sa sortie." },
             {
               t: "dl",
               items: [
                 ["Sur ce téléphone (activé par défaut)", "Date et heure (aussi pour un autre endroit : « quelle heure est-il à Tokyo »), calculatrice, convertisseur d'unités, fuseaux horaires, infos de l'appareil, recherche dans tes chats, mémoire, te poser une question, presse-papiers, lampe torche. Pas de réseau, pas de permission."],
-                ["Actions du téléphone (activé par défaut)", "Ouvre la bonne appli avec le résultat prêt : un minuteur ou une alarme dans Horloge, un évènement dans Agenda, un brouillon dans Messages ou dans ton appli de mail, une autre appli, un lien, le lecteur multimédia. Lit aussi tes contacts, ton agenda et ta position approximative quand tu le demandes, ce qui passe par des permissions Android."],
+                ["Actions du téléphone (activé par défaut)", "Ouvre la bonne appli avec le résultat prêt : un minuteur ou une alarme dans Horloge, un évènement dans Agenda, un brouillon dans Messages ou dans ton appli de mail, une autre appli, un lien. Pilote la lecture multimédia. Lit aussi tes contacts, ton agenda et ta position approximative quand tu le demandes, ce qui passe par des permissions Android."],
                 ["Internet (désactivé par défaut)", "Recherche web, lecture d'une page web, météo, Wikipédia."],
+                ["Notifications et messages (désactivé par défaut)", "Lit tes notifications récentes et tes SMS, et répond à une notification. Il faut l'accès aux notifications d'Android pour les notifications et la permission SMS pour les SMS. Ce qu'il lit et garde est décrit sur la [page de confidentialité](/privacy/#notifications)."],
               ],
             },
             { t: "shot", name: "tools-tiers", alt: "Paramètres, Outils : Sur ce téléphone, Actions du téléphone et Internet, chacun avec son interrupteur, et l'avertissement sur la destination des requêtes Internet", caption: "Paramètres, Outils : un interrupteur par niveau." },
@@ -752,14 +777,16 @@ const fr: DocsLocale = {
             { t: "p", x: "Quand le premier message demande de l'écriture créative (une histoire, un poème, une chanson, un essai, un dialogue), le modèle répond sans outils. Tout autre message reçoit les outils que tu as activés. C'est une règle sur les mots, en anglais et en français, pas une décision du modèle." },
             { t: "p", x: "Après deux étapes d'outils de suite qui échouent ou sont refusées, tensai arrête de proposer des outils pour cette réponse." },
             { t: "p", x: "Avec la réflexion activée, le budget de raisonnement suit le message : un message simple reçoit un budget court (256 tokens), un problème en plusieurs étapes, comme un long message avec des chiffres, le budget complet (1024). Avec la réflexion désactivée, rien ne change." },
+            { t: "p", x: "Dans une réponse, le modèle peut appeler des outils tant que le contexte a de la place pour leurs résultats, 20 fois au plus, dont au plus 5 appels qui font plus que lire." },
           ],
         },
         {
           id: "asks",
           h: "Ce qui demande d'abord",
           blocks: [
-            { t: "ul", items: ["Supprimer un fait de la mémoire et ouvrir un lien demandent ta réponse dans le chat, avec Refuser et Autoriser. Stop annule tout le tour.", "Une action du téléphone ouvre l'autre appli avec un brouillon, et tu valides là-bas. tensai n'envoie jamais un message lui-même.", "Retenir un fait ou lister la mémoire ne demande rien, mais chaque appel est affiché. Tu peux tout oublier dans Paramètres, Mémoire.", "Un outil que tu as désactivé n'est pas du tout proposé au modèle."] },
+            { t: "ul", items: ["Supprimer un fait de la mémoire, ouvrir un lien et répondre à une notification demandent ta réponse dans le chat, avec Refuser et Autoriser. Une réponse affiche l'appli, la conversation et le texte exact, à chaque fois. Stop annule tout le tour.", "Une fois qu'un chat a lu quelque chose de personnel (notifications, SMS, contacts, agenda, presse-papiers, anciens chats, ou un brouillon pour un contact désigné par son nom), chaque appel Internet et chaque action du téléphone y demande d'abord.", "C'est toi qui termines les brouillons et les évènements, dans l'appli que tensai ouvre : tu envoies le SMS ou l'e-mail, tu enregistres l'évènement. Un minuteur, une alarme, la lampe torche et la lecture multimédia agissent tout de suite.", "Retenir un fait ou lister la mémoire ne demande rien, mais chaque appel est affiché. Tu peux tout oublier dans Paramètres, Mémoire.", "Un outil que tu as désactivé n'est pas du tout proposé au modèle."] },
             { t: "shot", name: "tool", alt: "Une carte de confirmation dans le chat : tensai veut oublier le fait « my favourite tea is genmaicha », avec Refuser et Autoriser", caption: "tensai demande avant de supprimer, et dit ce qui part. Refuser, ou Autoriser." },
+            { t: "p", x: "Toucher un lien dans une réponse affiche d'abord son adresse complète, avec le vrai domaine en gras, et Annuler, Copier l'adresse ou Ouvrir. Un lien dont le texte est déjà son adresse complète s'ouvre directement, sauf si le chat a lu quelque chose de personnel." },
           ],
         },
         {
@@ -788,9 +815,11 @@ const fr: DocsLocale = {
               t: "dl",
               items: [
                 ["Notifications", "La progression du chargement d'un modèle, et la notification affichée pendant que tensai garde le modèle chargé en arrière-plan."],
-                ["Contacts (lecture)", "Pour choisir la bonne personne pour un brouillon de message."],
+                ["Contacts (lecture)", "Pour choisir la bonne personne pour un brouillon de message, et nommer les expéditeurs de tes SMS."],
                 ["Agenda (lecture)", "Quand tu poses une question sur ton planning. Ajouter un évènement passe par ton appli d'agenda."],
                 ["Position (approximative)", "La météo et les questions sur « ici », à environ 1 km."],
+                ["SMS (lecture)", "Lire tes SMS, avec Notifications et messages activé."],
+                ["Accès aux notifications", "Lire les notifications et y répondre. Tu l'actives dans l'écran d'Android, ouvert depuis Paramètres, Outils."],
               ],
             },
           ],
@@ -799,13 +828,13 @@ const fr: DocsLocale = {
           id: "leaves",
           h: "Ce qui sort du téléphone",
           blocks: [
-            { t: "p", x: "Seulement le niveau Internet, et seulement une fois que tu l'actives. Chaque appel montre où il est parti. Le modèle écrit la requête à partir de toute la conversation : une recherche peut donc contenir tout ce qui est dans le chat, y compris le résultat d'un autre outil." },
+            { t: "p", x: "Parmi les outils, seuls ceux d'Internet utilisent le réseau, et seulement une fois que tu les actives. Une réponse que tu autorises part par l'appli de messagerie. Chaque appel Internet montre où il est parti. Le modèle écrit la requête à partir de toute la conversation : une recherche peut donc contenir tout ce qui est dans le chat, y compris le résultat d'un autre outil." },
             { t: "shot", name: "internet-on", alt: "L'écran Internet : Utiliser internet activé, l'avertissement sur la destination des requêtes, le choix du fournisseur de recherche et la liste des outils Internet", caption: "Paramètres, Outils, Internet : l'avertissement, le fournisseur de recherche, les outils." },
             {
               t: "dl",
               items: [
-                ["Recherche web", "Ton fournisseur de recherche : DuckDuckGo par défaut et sans clé, avec Wikipédia et Marginalia en secours, ou Brave (clé d'API, crédit gratuit mensuel, carte bancaire requise) ou Tavily (clé d'API, 1 000 recherches gratuites par mois, sans carte), comme les décrit Paramètres. La clé est stockée sur le téléphone."],
-                ["Lecture d'une page", "Le site de la page, en HTTPS, comme une requête normale."],
+                ["Recherche web", "Le modèle reçoit une liste de pages, titres et liens, à lire une par une. Ton fournisseur de recherche : DuckDuckGo par défaut et sans clé, avec Wikipédia et Marginalia en secours, ou Brave (clé d'API, crédit gratuit mensuel, carte bancaire requise) ou Tavily (clé d'API, 1 000 recherches gratuites par mois, sans carte), comme les décrit Paramètres. La clé est stockée sur le téléphone."],
+                ["Lecture d'une page", "Le site de la page, en HTTPS, comme une requête normale. Quand le modèle dit ce qu'il cherche, il reçoit ces passages plutôt que le début de la page."],
                 ["Météo", "Open-Meteo, avec le lieu demandé ou ta position approximative."],
                 ["Wikipédia", "Le titre ou le terme cherché."],
               ],
@@ -837,6 +866,7 @@ const fr: DocsLocale = {
             { t: "p", x: "Ton téléphone sera différent. Ce sont des chiffres, pas des promesses. Un rapport du tien les élargit : voir [Contribuer](/contribute/)." },
             { t: "numbers" },
             { t: "p", x: "Les ~5,5 tok/s ci-dessus sont mesurés de bout en bout dans l'app. Ce tableau est le benchmark du moteur seul, celui de la [page llama.kt](/llama-kt/) : Qwen3-1.7B y fait 5,9 tok/s sur CPU, les deux diffèrent donc." },
+            { t: "p", x: "Pour mesurer ton téléphone, charge un modèle, puis Paramètres, Cet appareil, Benchmark. Il faut environ 2 à 5 minutes, sans outils ni réseau, et le résultat est un rapport à copier." },
             { t: "measured" },
           ],
         },
@@ -883,11 +913,23 @@ const fr: DocsLocale = {
               items: [
                 {
                   q: "Ça marche hors ligne ?",
-                  a: "Oui, dès qu'un modèle est sur le téléphone. Le chat, le raisonnement et les outils du téléphone n'ont pas besoin de connexion : ce que tu écris est traité sur l'appareil et n'est envoyé nulle part pour générer une réponse. Seuls le téléchargement d'un modèle et les outils Internet ont besoin du réseau.",
+                  a: "Oui, dès qu'un modèle est sur le téléphone. Le chat, le raisonnement et les outils du téléphone n'ont pas besoin de connexion : ce que tu écris est traité sur l'appareil et n'est envoyé nulle part pour générer une réponse. Seuls le téléchargement d'un modèle, les outils Internet et, si tu l'as acceptée, la recherche de mises à jour ont besoin du réseau.",
                 },
                 {
                   q: "Où vont mes données ?",
-                  a: "Nulle part par défaut. Modèles, chats, mémoire et réglages restent sur le téléphone, sans compte et sans télémétrie. Une requête ne sort que pour télécharger un modèle (Hugging Face) ou, si tu les as activés, pour les outils Internet. Le détail est sur la [page de confidentialité](/privacy/).",
+                  a: "Modèles, chats, mémoire et réglages restent sur le téléphone, sans compte et sans télémétrie. tensai ne fait de requête que pour télécharger un modèle (Hugging Face) et, si tu les as activés, pour les outils Internet et la recherche de mises à jour (GitHub). La sauvegarde Android ne prend tes chats que si tu l'actives, et un transfert vers un nouveau téléphone les emporte. Le détail est sur la [page de confidentialité](/privacy/).",
+                },
+                {
+                  q: "tensai peut-il lire mes messages ?",
+                  a: "Seulement si tu actives Notifications et messages dans Paramètres, Outils, désactivé par défaut, et accordes ce qu'Android demande. Il peut alors lire les notifications récentes et les SMS, sur le téléphone, et répondre à une notification après que tu as autorisé le texte exact. Le détail est sur la [page de confidentialité](/privacy/#notifications).",
+                },
+                {
+                  q: "Mes chats sont-ils sauvegardés ?",
+                  a: "Pas dans le cloud, sauf si tu actives Sauvegarder les conversations avec Android dans Paramètres, Stockage. Un transfert vers un nouveau téléphone les emporte dans tous les cas. Avant la version 0.3.7, Android pouvait les inclure dans sa sauvegarde.",
+                },
+                {
+                  q: "Pourquoi une réponse s'est arrêtée en plein milieu ?",
+                  a: "Sous la réponse, tensai dit pourquoi : coupé à la limite veut dire qu'elle a atteint la longueur maximale de réponse, réglée dans les Paramètres de la conversation. Coupé, conversation pleine veut dire que le contexte n'a plus de place. Une réponse s'arrête aussi quand un modèle est chargé ou déchargé.",
                 },
                 {
                   q: "Pourquoi c'est lent sur mon téléphone ?",
