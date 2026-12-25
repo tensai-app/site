@@ -15,10 +15,10 @@ export interface Release {
 }
 
 export const RELEASE: Release = {
-  version: "0.3.6",
-  date: "2026-11-05",
-  url: "https://github.com/tensai-app/tensai/releases/download/v0.3.6/tensai-0.3.6.apk",
-  size: "50 MB",
-  sha256: "f86576e97270f21b4e11471f6397d0ad1f2d838e4b191e2414350d13d242f8f5",
+  version: "0.3.7",
+  date: "2026-12-25",
+  url: "https://github.com/tensai-app/tensai/releases/download/v0.3.7/tensai-0.3.7.apk",
+  size: "48 MB",
+  sha256: "bd6320d5163da38c66efcf0cc1a5c79d9ea963921c84de381d86c64a56655a3c",
   certFingerprint: "57a8c2d1903475e8f907e28e6c309b92b0a90947c332b056d2f6422dd9960c7d",
 };

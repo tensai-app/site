@@ -2,7 +2,7 @@
 export const SITE_URL = "https://tensai.page";
 export const APACHE_LICENSE = "https://www.apache.org/licenses/LICENSE-2.0";
 /** Current app version, shown in structured data only once the app can be obtained. */
-export const APP_VERSION = "0.3.6";
+export const APP_VERSION = "0.3.7";
 /**
  * True once the app can be downloaded from the GitHub releases. While false, the structured data carries no offers, version or
  * download URL (an Offer tells Google the app can be obtained), and scripts/check-seo.mjs fails if they appear.
