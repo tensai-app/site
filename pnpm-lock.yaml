@@ -18,8 +18,8 @@ importers:
         specifier: 3.7.8
         version: 3.7.8
       '@fontsource/figtree':
-        specifier: 5.3.1
-        version: 5.3.1
+        specifier: 6.0.0
+        version: 6.0.0
       '@fontsource/jetbrains-mono':
         specifier: 5.3.1
         version: 5.3.1
@@ -314,8 +314,8 @@ packages:
   '@emnapi/wasi-threads@2.2.0':
     resolution: {integrity: sha512-JP7OYH38Q7+pyTAe14raZHLQIK7BDKbdwji+Xi3pcd/6QkJYQH3SX4wu6EplGrGJWRepoNzedfm0G3B9Z4e9Rw==}
 
-  '@fontsource/figtree@5.3.1':
-    resolution: {integrity: sha512-gFL+iWf8pq4tHWaeRzPyQlZZF/0hqDOUhkg1y+6pRmVFmOUGn7GqasNFTmlWoiolxzAvEVjUdHD39Qio8zcK8Q==}
+  '@fontsource/figtree@6.0.0':
+    resolution: {integrity: sha512-qAaaYOwszFue0MxyERWRa5lOS2hm3IvI9NlqZReowS75QWwb1Z4YaGs8NwCcnUoOCqilxNm+0aAWImDdDiy/WQ==}
 
   '@fontsource/jetbrains-mono@5.3.1':
     resolution: {integrity: sha512-3OfoLKmS/+uhTMWUhJRlrzkw/1L0fFQ76nMa6KEa4XooF2vI1h8kFIf2G7LOt9GMiYnXWHBfFKwDjrpjqy/5bQ==}
@@ -3065,7 +3065,7 @@ snapshots:
       tslib: 2.9.1
     optional: true
 
-  '@fontsource/figtree@5.3.1': {}
+  '@fontsource/figtree@6.0.0': {}
 
   '@fontsource/jetbrains-mono@5.3.1': {}
 
